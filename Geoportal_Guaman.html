@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Geoportal Guaman</title>
+  <style>
+    body { margin:0; font-family: Arial, sans-serif; }
+    header { background:#66BB6A; color:white; padding:15px; text-align:center; }
+    nav { background:#e8f5e9; padding:10px; text-align:center; }
+    nav a { margin:0 10px; text-decoration:none; color:#2E8B57; font-weight:bold; }
+    section { padding:20px; }
+    iframe { width:100%; height:600px; border:1px solid #ccc; }
+    #map { width:100%; height:600px; border:1px solid #ccc; }
+    footer { background:#66BB6A; color:white; text-align:center; padding:10px; }
+    button { margin:5px; padding:10px; background:#66BB6A; color:white; border:none; cursor:pointer; }
+    button:hover { background:#2E8B57; }
+  </style>
+  <!-- OpenLayers -->
+  <script src="https://cdn.jsdelivr.net/npm/ol@latest/dist/ol.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@latest/ol.css">
+</head>
+<body>
+  <header>
+    <h1>Geoportal Guaman</h1>
+    <p>Parque Nacional Cotacachi Cayapas y Muestreo Chone</p>
+  </header>
+
+  <nav>
+    <a href="#cv">Hoja de Vida</a>
+    <a href="#mapa">Mapa dinámico OpenLayers</a>
+    <a href="#descargas">Descargas</a>
+    <a href="#visor">Visor QGIS Cloud</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <!-- Hoja de Vida -->
+  <section id="cv">
+    <h2>Hoja de Vida</h2>
+    <iframe src="https://drive.google.com/file/d/1AQMKxl780r1bFhSpcEM5FtXDqpNIQ_-z/preview"></iframe>
+    <div style="margin-top:15px;">
+      <button onclick="window.open('https://drive.google.com/file/d/1AQMKxl780r1bFhSpcEM5FtXDqpNIQ_-z/view?usp=sharing','_blank')">
+        Descargar Hoja de Vida en PDF
+      </button>
+    </div>
+  </section>
+
+  <!-- Mapa dinámico con OpenLayers -->
+  <section id="mapa">
+    <h2>Mapa dinámico OpenLayers</h2>
+    <div id="map"></div>
+
+    <script>
+      // Mapa base OSM
+      const osmLayer = new ol.layer.Tile({ source: new ol.source.OSM() });
+
+      // Inicializar mapa
+      const map = new ol.Map({
+        target: 'map',
+        layers: [osmLayer],
+        view: new ol.View({
+          center: ol.proj.fromLonLat([-79.0, -0.5]), // centro aproximado Ecuador
+          zoom: 8
+        })
+      });
+    </script>
+  </section>
+
+  <!-- Descargas -->
+  <section id="descargas">
+    <h2>Descarga de Capas</h2>
+    <p>Descarga las capas desde el GeoServer de IDESINDE:</p>
+    <button onclick="window.location.href='URL_SHAPEFILE'">Descargar Shapefile</button>
+    <button onclick="window.location.href='URL_KML'">Descargar KML</button>
+    <button onclick="window.location.href='URL_GML'">Descargar GML</button>
+  </section>
+
+  <!-- Visor QGIS Cloud -->
+  <section id="visor">
+    <h2>Visor QGIS Cloud</h2>
+    <iframe src="https://qgiscloud.com/alex94v/final_deber/?l=Poblados,vias,MDE_Chone,Parroquia%20Chone,MCSRZ075_F&bl=mapnik&t=final_deber&e=-8977812,-99396,-8833244,-32404"></iframe>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <button onclick="window.location.href='mailto:jonathan.guaman1016@gmail.com'">
+      Contactar por Gmail
+    </button>
+  </section>
+
+  <footer>
+    © 2026 Geoportal Guaman - Ministerio de Ambiente y Energía
+  </footer>
+</body>
+</html>
